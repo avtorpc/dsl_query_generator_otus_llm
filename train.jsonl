@@ -1,0 +1,160 @@
+{"instruction":"Переведи запрос на ECQL","input":"Найди завершённые проекты из Москвы","output":"FETCH [PROJECTS] WHERE @status IS 'Completed' && @city IS 'Moscow'"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи список проектов, которые в работе или на паузе","output":"FETCH [PROJECTS] WHERE @status IS 'InProgress' || @status IS 'OnHold' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужна таблица со всеми проектами","output":"FETCH [PROJECTS] AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай таблицу сделок на рассмотрении из западного региона","output":"FETCH [DEALS] WHERE @stage IS 'Review' && @region IS 'West' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи сотрудников из Казани в JSON","output":"FETCH [EMPLOYEES] WHERE @city IS 'Kazan' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу по товарам с ценой ровно 199,50","output":"FETCH [INVENTORY] WHERE @price IS 199.50 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"В JSON выгрузи завершённые проекты по исследованиям или аналитике","output":"FETCH [PROJECTS] WHERE @status IS 'Completed' && (@type IS 'Research' || @type IS 'Analytics') AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Составь список товаров с остатком, отличным от 50 штук","output":"FETCH [INVENTORY] WHERE @quantity NOT 50 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи весь ассортимент склада в JSON","output":"FETCH [INVENTORY] AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Перечисли сделки, сумма которых отличается от 250 тысяч","output":"FETCH [DEALS] WHERE @amount NOT 250000 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай список сделок из северного и западного регионов вместе","output":"FETCH [DEALS] WHERE @region IS 'North' || @region IS 'West' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи JSON по сделкам низкого приоритета на сумму ровно 90 000","output":"FETCH [DEALS] WHERE @priority IS 'Low' && @amount IS 90000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи в JSON оборудование со склада North","output":"FETCH [INVENTORY] WHERE @category IS 'Equipment' && @warehouse IS 'North' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди сделки на стадии переговоров","output":"FETCH [DEALS] WHERE @stage IS 'Negotiation'"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди сотрудников со статусом active","output":"FETCH [EMPLOYEES] WHERE @status IS 'Active'"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужна таблица сотрудников из Самары или Перми","output":"FETCH [EMPLOYEES] WHERE @city IS 'Samara' || @city IS 'Perm' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Мне нужны проекты, которые не находятся на паузе","output":"FETCH [PROJECTS] WHERE @status NOT 'OnHold'"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери проекты, не относящиеся к исследованиям","output":"FETCH [PROJECTS] WHERE @type NOT 'Research'"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи запчасти или оборудование, хранящиеся вне склада North","output":"FETCH [INVENTORY] WHERE (@category IS 'SpareParts' || @category IS 'Equipment') && @warehouse NOT 'North'"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужен список всех позиций инвентаря","output":"FETCH [INVENTORY] AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужен JSON по сделкам высокого приоритета: возьми все из южного региона, а из восточного только сделки на рассмотрении","output":"FETCH [DEALS] WHERE @priority IS 'High' && (@region IS 'South' || (@region IS 'East' && @stage IS 'Review')) AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи полный список сотрудников в JSON","output":"FETCH [EMPLOYEES] AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи в JSON оборудование, если оно на складе North или Central","output":"FETCH [INVENTORY] WHERE @category IS 'Equipment' && (@warehouse IS 'North' || @warehouse IS 'Central') AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи все складские позиции без фильтров","output":"FETCH [INVENTORY]"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи сделки на сумму больше 1 000 000","output":"FETCH [DEALS] WHERE @amount ABOVE 1000000"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай список всех сделок из западного региона и только выигранных из северного","output":"FETCH [DEALS] WHERE @region IS 'West' || (@region IS 'North' && @stage IS 'Won') AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны расходные материалы или запчасти","output":"FETCH [INVENTORY] WHERE @category IS 'Supplies' || @category IS 'SpareParts'"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери таблицу недорогих проектов автоматизации: бюджет меньше 600 000","output":"FETCH [PROJECTS] WHERE @type IS 'Automation' && @budget BELOW 600000 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу расходников, которые находятся на складе North","output":"FETCH [INVENTORY] WHERE @category IS 'Supplies' && @warehouse IS 'North' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди запчасти, которые хранятся на любом складе, кроме Central","output":"FETCH [INVENTORY] WHERE @category IS 'SpareParts' && @warehouse NOT 'Central'"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай полный список сделок","output":"FETCH [DEALS] AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Верни JSON с дизайнерами, оклад которых меньше 105 000","output":"FETCH [EMPLOYEES] WHERE @position IS 'Designer' && @salary BELOW 105000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи в JSON проекты из Самары, которые сейчас не в работе","output":"FETCH [PROJECTS] WHERE @city IS 'Samara' && @status NOT 'InProgress' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Какие проекты сейчас на паузе?","output":"FETCH [PROJECTS] WHERE @status IS 'OnHold'"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список товаров склада South, которые не относятся к электронике","output":"FETCH [INVENTORY] WHERE @warehouse IS 'South' && @category NOT 'Electronics' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список бухгалтеров с зарплатой 87 500 ровно","output":"FETCH [EMPLOYEES] WHERE @position IS 'Accountant' && @salary IS 87500 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужна таблица сделок среднего приоритета на сумму меньше 170 000","output":"FETCH [DEALS] WHERE @priority IS 'Medium' && @amount BELOW 170000 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список работников вне Москвы","output":"FETCH [EMPLOYEES] WHERE @city NOT 'Moscow' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны работники с зарплатой выше 95 000, занимающие любую должность, кроме бухгалтера","output":"FETCH [EMPLOYEES] WHERE @salary ABOVE 95000 && @position NOT 'Accountant'"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди складские запчасти","output":"FETCH [INVENTORY] WHERE @category IS 'SpareParts'"}
+{"instruction":"Переведи запрос на ECQL","input":"Составь список сотрудников с должностью бухгалтера","output":"FETCH [EMPLOYEES] WHERE @position IS 'Accountant' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужна таблица инфраструктурных проектов из Перми или Самары","output":"FETCH [PROJECTS] WHERE @type IS 'Infrastructure' && (@city IS 'Perm' || @city IS 'Samara') AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай список сделок из любых каналов, кроме партнёрского","output":"FETCH [DEALS] WHERE @channel NOT 'Partner' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Составь список уволенных сотрудников, у которых в карточке указан город Москва","output":"FETCH [EMPLOYEES] WHERE @city IS 'Moscow' && @status IS 'Former' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай список товаров, которые стоят не 399","output":"FETCH [INVENTORY] WHERE @price NOT 399 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу электроники со складов Central и South, включив оба склада","output":"FETCH [INVENTORY] WHERE @category IS 'Electronics' && (@warehouse IS 'Central' || @warehouse IS 'South') AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Какие проекты относятся к аналитике?","output":"FETCH [PROJECTS] WHERE @type IS 'Analytics'"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу оборудования с остатком больше 25 единиц","output":"FETCH [INVENTORY] WHERE @category IS 'Equipment' && @quantity ABOVE 25 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери сделки из каналов, отличных от сайта","output":"FETCH [DEALS] WHERE @channel NOT 'Web'"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай список сотрудников ранга менеджера, которые работают в Перми или Самаре","output":"FETCH [EMPLOYEES] WHERE @rank IS 'Manager' && (@city IS 'Perm' || @city IS 'Samara') AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи всех сотрудников без условий","output":"FETCH [EMPLOYEES]"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи все сделки без ограничений","output":"FETCH [DEALS]"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди сделки на стадии переговоров, кроме сделок северного региона","output":"FETCH [DEALS] WHERE @stage IS 'Negotiation' && @region NOT 'North'"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери электронику со склада Central","output":"FETCH [INVENTORY] WHERE @category IS 'Electronics' && @warehouse IS 'Central'"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу по всем товарам на складе","output":"FETCH [INVENTORY] AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Хочу таблицу сделок меньше 50 тысяч или больше 3 миллионов","output":"FETCH [DEALS] WHERE @amount BELOW 50000 || @amount ABOVE 3000000 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери в таблицу проекты с бюджетом ровно 1 500 000","output":"FETCH [PROJECTS] WHERE @budget IS 1500000 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи в JSON все проекты, кроме завершённых","output":"FETCH [PROJECTS] WHERE @status NOT 'Completed' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Верни JSON с сотрудниками, которые имеют ранг директора или менеджера","output":"FETCH [EMPLOYEES] WHERE @rank IS 'Director' || @rank IS 'Manager' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Кто занимает должность инженера?","output":"FETCH [EMPLOYEES] WHERE @position IS 'Engineer'"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи все складские позиции из категорий «Оборудование» и «Электроника»","output":"FETCH [INVENTORY] WHERE @category IS 'Equipment' || @category IS 'Electronics'"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи позиции, у которых в наличии больше 75 единиц","output":"FETCH [INVENTORY] WHERE @quantity ABOVE 75"}
+{"instruction":"Переведи запрос на ECQL","input":"У каких проектов бюджет больше 2 миллионов?","output":"FETCH [PROJECTS] WHERE @budget ABOVE 2000000"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу запланированных проектов в Перми","output":"FETCH [PROJECTS] WHERE @status IS 'Planned' && @city IS 'Perm' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди электронные позиции с остатком, отличным от 100 единиц","output":"FETCH [INVENTORY] WHERE @category IS 'Electronics' && @quantity NOT 100"}
+{"instruction":"Переведи запрос на ECQL","input":"Кто из сотрудников работает в Москве?","output":"FETCH [EMPLOYEES] WHERE @city IS 'Moscow'"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди проигранные или выигранные сделки, пришедшие с сайта","output":"FETCH [DEALS] WHERE (@stage IS 'Lost' || @stage IS 'Won') && @channel IS 'Web'"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список сделок восточного региона, которые не находятся на переговорах","output":"FETCH [DEALS] WHERE @region IS 'East' && @stage NOT 'Negotiation' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери таблицу всех сделок","output":"FETCH [DEALS] AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны сделки с высоким или средним приоритетом","output":"FETCH [DEALS] WHERE @priority IS 'High' || @priority IS 'Medium'"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери проекты вне категории «Исследования» с бюджетом выше 2,5 млн","output":"FETCH [PROJECTS] WHERE @type NOT 'Research' && @budget ABOVE 2500000"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи проекты, которые уже завершены","output":"FETCH [PROJECTS] WHERE @status IS 'Completed'"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи инженеров, чей оклад отличается от 160 тысяч","output":"FETCH [EMPLOYEES] WHERE @position IS 'Engineer' && @salary NOT 160000"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи в JSON складские позиции с ценой выше 2500","output":"FETCH [INVENTORY] WHERE @price ABOVE 2500 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай JSON по запчастям с остатком ровно 40 штук","output":"FETCH [INVENTORY] WHERE @category IS 'SpareParts' && @quantity IS 40 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны активные работники из Москвы или Казани, оба города подходят","output":"FETCH [EMPLOYEES] WHERE @status IS 'Active' && (@city IS 'Moscow' || @city IS 'Kazan')"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай список аналитических проектов, бюджет которых не равен 800 000","output":"FETCH [PROJECTS] WHERE @type IS 'Analytics' && @budget NOT 800000 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны проекты с бюджетом ниже 400 000","output":"FETCH [PROJECTS] WHERE @budget BELOW 400000"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди проекты в работе за пределами Москвы","output":"FETCH [PROJECTS] WHERE @status IS 'InProgress' && @city NOT 'Moscow'"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны запланированные проекты в Москве или Казани","output":"FETCH [PROJECTS] WHERE @status IS 'Planned' && (@city IS 'Moscow' || @city IS 'Kazan')"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи проекты автоматизации в таблице","output":"FETCH [PROJECTS] WHERE @type IS 'Automation' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери таблицу сделок с сайта на переговорах либо на рассмотрении","output":"FETCH [DEALS] WHERE @channel IS 'Web' && (@stage IS 'Negotiation' || @stage IS 'Review') AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу работников, которые по должности не дизайнеры","output":"FETCH [EMPLOYEES] WHERE @position NOT 'Designer' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи все проекты в формате JSON","output":"FETCH [PROJECTS] AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай проекты по инфраструктуре в JSON","output":"FETCH [PROJECTS] WHERE @type IS 'Infrastructure' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи расходники, которых осталось меньше 30 штук","output":"FETCH [INVENTORY] WHERE @category IS 'Supplies' && @quantity BELOW 30"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай таблицу работников, оформленных на стажировку в Казани","output":"FETCH [EMPLOYEES] WHERE @status IS 'Intern' && @city IS 'Kazan' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны складские позиции, у которых склад не Central","output":"FETCH [INVENTORY] WHERE @warehouse NOT 'Central'"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список запланированных проектов","output":"FETCH [PROJECTS] WHERE @status IS 'Planned' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"У кого из сотрудников зарплата выше 150 тысяч?","output":"FETCH [EMPLOYEES] WHERE @salary ABOVE 150000"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери тех, кто на стажировке или в отпуске","output":"FETCH [EMPLOYEES] WHERE @status IS 'Intern' || @status IS 'OnLeave'"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери аналитические или исследовательские проекты","output":"FETCH [PROJECTS] WHERE @type IS 'Analytics' || @type IS 'Research'"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи сделки среднего приоритета с суммой, отличной от 270 тысяч","output":"FETCH [DEALS] WHERE @priority IS 'Medium' && @amount NOT 270000"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу сделок прямого канала","output":"FETCH [DEALS] WHERE @channel IS 'Direct' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужен список: весь склад South, плюс расходники со склада Central","output":"FETCH [INVENTORY] WHERE @warehouse IS 'South' || (@warehouse IS 'Central' && @category IS 'Supplies') AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди сотрудников, у которых город работы — Пермь","output":"FETCH [EMPLOYEES] WHERE @city IS 'Perm'"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери в JSON сделки из партнёрского канала или с сайта","output":"FETCH [DEALS] WHERE @channel IS 'Partner' || @channel IS 'Web' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи в JSON работников, получающих ровно 120 000","output":"FETCH [EMPLOYEES] WHERE @salary IS 120000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи уволенных бухгалтеров или уволенных дизайнеров в виде таблицы","output":"FETCH [EMPLOYEES] WHERE @status IS 'Former' && (@position IS 'Accountant' || @position IS 'Designer') AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди активных коллег из Казани, а также всех стажёров вне зависимости от города","output":"FETCH [EMPLOYEES] WHERE (@status IS 'Active' && @city IS 'Kazan') || @status IS 'Intern'"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди сделки высокого приоритета на сумму выше 600 000","output":"FETCH [DEALS] WHERE @priority IS 'High' && @amount ABOVE 600000"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список товаров со всех складов, кроме North","output":"FETCH [INVENTORY] WHERE @warehouse NOT 'North' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи в JSON сотрудников ранга менеджера","output":"FETCH [EMPLOYEES] WHERE @rank IS 'Manager' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны складские позиции с ценой строго больше 999,99","output":"FETCH [INVENTORY] WHERE @price ABOVE 999.99"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай JSON по складским позициям с нулевым остатком","output":"FETCH [INVENTORY] WHERE @quantity IS 0 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи JSON со сделками, пришедшими с сайта","output":"FETCH [DEALS] WHERE @channel IS 'Web' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Верни JSON с товарами дешевле 25 или дороже 10 тысяч","output":"FETCH [INVENTORY] WHERE @price BELOW 25 || @price ABOVE 10000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны сделки, которые не находятся на стадии переговоров","output":"FETCH [DEALS] WHERE @stage NOT 'Negotiation'"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи работников с зарплатой ниже 80 тысяч либо выше 200 тысяч","output":"FETCH [EMPLOYEES] WHERE @salary BELOW 80000 || @salary ABOVE 200000"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи в JSON тех, кто в отпуске и работает в Самаре","output":"FETCH [EMPLOYEES] WHERE @status IS 'OnLeave' && @city IS 'Samara' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай список всех проектов","output":"FETCH [PROJECTS] AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи складские позиции, которых осталось меньше десяти штук","output":"FETCH [INVENTORY] WHERE @quantity BELOW 10"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай таблицу проектов в Москве или в Перми","output":"FETCH [PROJECTS] WHERE @city IS 'Moscow' || @city IS 'Perm' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи сделки на переговорах или на рассмотрении","output":"FETCH [DEALS] WHERE @stage IS 'Negotiation' || @stage IS 'Review'"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список сделок, у которых приоритет не низкий, а сумма больше 450 000","output":"FETCH [DEALS] WHERE @priority NOT 'Low' && @amount ABOVE 450000 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи в JSON проекты с бюджетом меньше 750 тысяч","output":"FETCH [PROJECTS] WHERE @budget BELOW 750000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди сотрудников из Перми, которые не уволены","output":"FETCH [EMPLOYEES] WHERE @city IS 'Perm' && @status NOT 'Former'"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу по сотрудникам с окладом ниже 90 000","output":"FETCH [EMPLOYEES] WHERE @salary BELOW 90000 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай список проектов, у которых бюджет отличается от миллиона","output":"FETCH [PROJECTS] WHERE @budget NOT 1000000 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужен список товаров с остатком больше 80, исключая электронику","output":"FETCH [INVENTORY] WHERE @quantity ABOVE 80 && @category NOT 'Electronics' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи все сделки в формате JSON","output":"FETCH [DEALS] AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери товары со склада Central, выведи результат в JSON","output":"FETCH [INVENTORY] WHERE @warehouse IS 'Central' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи выигранные сделки из северного региона","output":"FETCH [DEALS] WHERE @stage IS 'Won' && @region IS 'North'"}
+{"instruction":"Переведи запрос на ECQL","input":"Составь список проектов автоматизации, которые в работе либо на паузе","output":"FETCH [PROJECTS] WHERE @type IS 'Automation' && (@status IS 'InProgress' || @status IS 'OnHold') AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи таблицу проектов в работе","output":"FETCH [PROJECTS] WHERE @status IS 'InProgress' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Какие складские позиции числятся на складе North?","output":"FETCH [INVENTORY] WHERE @warehouse IS 'North'"}
+{"instruction":"Переведи запрос на ECQL","input":"Список складских позиций: либо нулевой остаток, либо больше 500 единиц","output":"FETCH [INVENTORY] WHERE @quantity IS 0 || @quantity ABOVE 500 AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи в таблице товары со складов North и South, взятые вместе","output":"FETCH [INVENTORY] WHERE @warehouse IS 'North' || @warehouse IS 'South' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи проекты автоматизации, а также инфраструктурные проекты","output":"FETCH [PROJECTS] WHERE @type IS 'Automation' || @type IS 'Infrastructure'"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу по всем сотрудникам","output":"FETCH [EMPLOYEES] AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи таблицу сотрудников, которые работают в Самаре","output":"FETCH [EMPLOYEES] WHERE @city IS 'Samara' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Какие проекты из Казани сейчас на паузе? Отдай результат списком.","output":"FETCH [PROJECTS] WHERE @city IS 'Kazan' && @status IS 'OnHold' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди сделки с суммой строго ниже 950 000","output":"FETCH [DEALS] WHERE @amount BELOW 950000"}
+{"instruction":"Переведи запрос на ECQL","input":"Отбери в JSON проигранные сделки из южного региона","output":"FETCH [DEALS] WHERE @stage IS 'Lost' && @region IS 'South' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи товары со склада North, относящиеся к запчастям или расходникам","output":"FETCH [INVENTORY] WHERE @warehouse IS 'North' && (@category IS 'SpareParts' || @category IS 'Supplies')"}
+{"instruction":"Переведи запрос на ECQL","input":"Дай список сделок, которые не проиграны","output":"FETCH [DEALS] WHERE @stage NOT 'Lost' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи инженеров с зарплатой больше 135 000 в таблице","output":"FETCH [EMPLOYEES] WHERE @position IS 'Engineer' && @salary ABOVE 135000 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди исследования с бюджетом больше 900 тысяч","output":"FETCH [PROJECTS] WHERE @type IS 'Research' && @budget ABOVE 900000"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи бухгалтеров и инженеров одним списком","output":"FETCH [EMPLOYEES] WHERE @position IS 'Accountant' || @position IS 'Engineer' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"В JSON нужны инфраструктурные проекты с бюджетом ровно 3 миллиона","output":"FETCH [PROJECTS] WHERE @type IS 'Infrastructure' && @budget IS 3000000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Какие сделки были выиграны?","output":"FETCH [DEALS] WHERE @stage IS 'Won'"}
+{"instruction":"Переведи запрос на ECQL","input":"Сделай таблицу сделок дешевле 75 тысяч","output":"FETCH [DEALS] WHERE @amount BELOW 75000 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны сделки из партнёрского канала","output":"FETCH [DEALS] WHERE @channel IS 'Partner'"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужны активные сотрудники из Москвы","output":"FETCH [EMPLOYEES] WHERE @status IS 'Active' && @city IS 'Moscow'"}
+{"instruction":"Переведи запрос на ECQL","input":"У кого зарплата отличается от 110 000?","output":"FETCH [EMPLOYEES] WHERE @salary NOT 110000"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи таблицу позиций на складе South","output":"FETCH [INVENTORY] WHERE @warehouse IS 'South' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи в JSON проигранные сделки","output":"FETCH [DEALS] WHERE @stage IS 'Lost' AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Какие товары стоят меньше 49,90 за единицу?","output":"FETCH [INVENTORY] WHERE @price BELOW 49.90"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи все московские проекты плюс запланированные проекты в Казани","output":"FETCH [PROJECTS] WHERE @city IS 'Moscow' || (@city IS 'Kazan' && @status IS 'Planned')"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи таблицу сделок, которые сейчас на рассмотрении","output":"FETCH [DEALS] WHERE @stage IS 'Review' AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Выведи выигранные сделки прямого или партнёрского канала","output":"FETCH [DEALS] WHERE @stage IS 'Won' && (@channel IS 'Direct' || @channel IS 'Partner')"}
+{"instruction":"Переведи запрос на ECQL","input":"В JSON нужны сделки ровно на 400 000","output":"FETCH [DEALS] WHERE @amount IS 400000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи сотрудников ранга директора","output":"FETCH [EMPLOYEES] WHERE @rank IS 'Director'"}
+{"instruction":"Переведи запрос на ECQL","input":"Выгрузи JSON по проектам с бюджетом меньше 300 000 или больше 5 миллионов","output":"FETCH [PROJECTS] WHERE @budget BELOW 300000 || @budget ABOVE 5000000 AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Верни всех работников списком","output":"FETCH [EMPLOYEES] AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"Собери список исследовательских проектов","output":"FETCH [PROJECTS] WHERE @type IS 'Research' AS LIST"}
+{"instruction":"Переведи запрос на ECQL","input":"В JSON нужны сотрудники в отпуске с должностью инженера или дизайнера","output":"FETCH [EMPLOYEES] WHERE @status IS 'OnLeave' && (@position IS 'Engineer' || @position IS 'Designer') AS JSON"}
+{"instruction":"Переведи запрос на ECQL","input":"Нужна таблица товаров с остатком больше 200 единиц","output":"FETCH [INVENTORY] WHERE @quantity ABOVE 200 AS TABLE"}
+{"instruction":"Переведи запрос на ECQL","input":"Найди работников с окладом строго ниже 72 500","output":"FETCH [EMPLOYEES] WHERE @salary BELOW 72500"}
+{"instruction":"Переведи запрос на ECQL","input":"Покажи все проекты без фильтра","output":"FETCH [PROJECTS]"}
